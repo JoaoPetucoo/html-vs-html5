@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário HTML5 - Trabalho Prático</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1, h2 {
+            color: #2c3e50;
+        }
+        
+        h1 {
+            text-align: center;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        .intro {
+            background-color: #e8f4fc;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+        
+        button, input[type="submit"], input[type="reset"] {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        
+        input[type="submit"] {
+            background-color: #2ecc71;
+            color: white;
+            flex: 1;
+        }
+        
+        input[type="submit"]:hover {
+            background-color: #27ae60;
+        }
+        
+        input[type="reset"] {
+            background-color: #e74c3c;
+            color: white;
+            flex: 1;
+        }
+        
+        input[type="reset"]:hover {
+            background-color: #c0392b;
+        }
+        
+        .required::after {
+            content: " *";
+            color: #e74c3c;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .html5-features {
+            background-color: #e8f8f5;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 30px;
+        }
+        
+        .html5-features h3 {
+            color: #16a085;
+            margin-top: 0;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Trabalho Prático: Formulários HTML e HTML5</h1>
+        
+        <div class="intro">
+            <h2>Introdução</h2>
+            <p>Os formulários são componentes essenciais em websites, permitindo a interação entre usuários e sistemas. Eles são utilizados para coletar dados, processar pedidos, realizar pesquisas, autenticar usuários e muito mais.</p>
+            <p><strong>HTML vs HTML5:</strong> O HTML5 introduziu novos tipos de campos de entrada, validação nativa e elementos semânticos que melhoram a experiência do usuário e a acessibilidade dos formulários.</p>
+        </div>
+        
+        <form action="#" method="POST" id="meuFormulario">
+            <h2>Formulário de Cadastro</h2>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="nome" class="required">Nome Completo</label>
+                    <input type="text" id="nome" name="nome" placeholder="Digite seu nome completo" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email" class="required">E-mail</label>
+                    <input type="email" id="email" name="email" placeholder="seu.email@exemplo.com" required>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="telefone" class="required">Telefone</label>
+                    <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" pattern="\([0-9]{2}\) [0-9]{5}-[0-9]{4}" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="dataNascimento">Data de Nascimento</label>
+                    <input type="date" id="dataNascimento" name="dataNascimento">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="endereco">Endereço</label>
+                <input type="text" id="endereco" name="endereco" placeholder="Rua, número, bairro">
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="cidade">Cidade</label>
+                    <input type="text" id="cidade" name="cidade">
+                </div>
+                
+                <div class="form-group">
+                    <label for="estado">Estado</label>
+                    <select id="estado" name="estado">
+                        <option value="">Selecione...</option>
+                        <option value="AC">Acre</option>
+                        <option value="AL">Alagoas</option>
+                        <option value="AP">Amapá</option>
+                        <option value="AM">Amazonas</option>
+                        <option value="BA">Bahia</option>
+                        <option value="CE">Ceará</option>
+                        <option value="DF">Distrito Federal</option>
+                        <option value="ES">Espírito Santo</option>
+                        <option value="GO">Goiás</option>
+                        <option value="MA">Maranhão</option>
+                        <option value="MT">Mato Grosso</option>
+                        <option value="MS">Mato Grosso do Sul</option>
+                        <option value="MG">Minas Gerais</option>
+                        <option value="PA">Pará</option>
+                        <option value="PB">Paraíba</option>
+                        <option value="PR">Paraná</option>
+                        <option value="PE">Pernambuco</option>
+                        <option value="PI">Piauí</option>
+                        <option value="RJ">Rio de Janeiro</option>
+                        <option value="RN">Rio Grande do Norte</option>
+                        <option value="RS">Rio Grande do Sul</option>
+                        <option value="RO">Rondônia</option>
+                        <option value="RR">Roraima</option>
+                        <option value="SC">Santa Catarina</option>
+                        <option value="SP">São Paulo</option>
+                        <option value="SE">Sergipe</option>
+                        <option value="TO">Tocantins</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="interesses">Áreas de Interesse</label>
+                <div>
+                    <input type="checkbox" id="tecnologia" name="interesses" value="tecnologia">
+                    <label for="tecnologia" style="display: inline; font-weight: normal;">Tecnologia</label>
+                    
+                    <input type="checkbox" id="esportes" name="interesses" value="esportes">
+                    <label for="esportes" style="display: inline; font-weight: normal;">Esportes</label>
+                    
+                    <input type="checkbox" id="musica" name="interesses" value="musica">
+                    <label for="musica" style="display: inline; font-weight: normal;">Música</label>
+                    
+                    <input type="checkbox" id="viagens" name="interesses" value="viagens">
+                    <label for="viagens" style="display: inline; font-weight: normal;">Viagens</label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Como nos conheceu?</label>
+                <div>
+                    <input type="radio" id="indicacao" name="conheceu" value="indicacao">
+                    <label for="indicacao" style="display: inline; font-weight: normal;">Indicação</label>
+                    
+                    <input type="radio" id="redes-sociais" name="conheceu" value="redes-sociais">
+                    <label for="redes-sociais" style="display: inline; font-weight: normal;">Redes Sociais</label>
+                    
+                    <input type="radio" id="pesquisa" name="conheceu" value="pesquisa">
+                    <label for="pesquisa" style="display: inline; font-weight: normal;">Pesquisa Online</label>
+                    
+                    <input type="radio" id="outro" name="conheceu" value="outro">
+                    <label for="outro" style="display: inline; font-weight: normal;">Outro</label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="mensagem">Mensagem</label>
+                <textarea id="mensagem" name="mensagem" rows="4" placeholder="Digite sua mensagem..."></textarea>
+            </div>
+            
+            <div class="btn-group">
+                <input type="submit" value="Enviar Formulário">
+                <input type="reset" value="Limpar Formulário">
+            </div>
+        </form>
+        
+        <div class="html5-features">
+            <h3>Recursos HTML5 Utilizados</h3>
+            <ul>
+                <li><strong>type="email"</strong>: Valida automaticamente o formato do e-mail</li>
+                <li><strong>type="tel"</strong>: Otimizado para entrada de números de telefone</li>
+                <li><strong>type="date"</strong>: Exibe um seletor de data nativo</li>
+                <li><strong>required</strong>: Validação nativa de campos obrigatórios</li>
+                <li><strong>placeholder</strong>: Texto de exemplo dentro dos campos</li>
+                <li><strong>pattern</strong>: Validação com expressão regular (telefone)</li>
+            </ul>
+        </div>
+        
+        <footer>
+            <p>Trabalho Prático - Programação com Linguagem de Marcação</p>
+        </footer>
+    </div>
+
+    <script>
+        // Adicionando interatividade básica
+        document.getElementById('meuFormulario').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Formulário enviado com sucesso! (Esta é apenas uma demonstração)');
+        });
+    </script>
+</body>
+</html>
